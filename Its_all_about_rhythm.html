@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It's all about rhythm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE a drummer's short opinion piece, quiet and precise, letting the instruments speak
+   IDEA a micrographic control panel: firmware labels, square dot matrices, crosshairs, pill switches
+   PICTURE a square dot-matrix that pulses in a slow 3:2 in the header; floating instrument modules for the two widgets
+   COLOUR near-black #0d0c0f, bone ink #e9e3e6, dusty rose #d39b90 (voice 1), lavender #a99be0 (voice 2), mint #8fd3bf (voice 3)
+   TYPE Space Mono for titles and readouts, IBM Plex Mono for text
+   LAYOUT one narrow reading column with mono section labels; widgets float wider than the text; phone stacks */
+:root{color-scheme:dark;--bg:#0d0c0f;--ink:#e9e3e6;--dim:#8d868c;--line:#2a272e;--card:#16141a;--a:#d39b90;--b:#a99be0;--c:#8fd3bf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 "IBM Plex Mono",ui-monospace,monospace;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff0d 1px,transparent 1px);background-size:14px 14px}
+a{color:var(--b)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,18px)}
+.lbl{font:400 11px/1.3 "Space Mono",monospace;text-transform:uppercase;color:var(--dim);letter-spacing:.04em}
+header{padding:40px 0 34px;border-bottom:1px solid var(--line)}
+.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:10px}
+.play{font:italic 400 14px/1.3 "IBM Plex Mono",monospace;color:var(--dim);margin:0 0 12px}
+.tag{font:400 clamp(16px,2vw,20px)/1.3 "Space Mono",monospace;color:var(--a);margin:18px 0 0}
+h1{font:700 clamp(40px,7.4vw,84px)/.95 "Space Mono",monospace;letter-spacing:-.04em;margin:0;text-transform:uppercase}
+h1 .br{color:var(--a);font-weight:400}
+.matrix{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.matrix i{aspect-ratio:1;border:1px solid #3a353d;border-radius:2px;transition:background .35s,border-color .35s}
+.matrix i.on{background:var(--a);border-color:var(--a)}
+.matrix i.on2{background:var(--b);border-color:var(--b)}
+.matrix i.both{background:var(--ink);border-color:var(--ink)}
+.matrix i.pa{border-color:var(--a);background:#d39b9033}
+.matrix i.pb{border-color:var(--b);background:#a99be033}
+.matrix i.head{border-color:#6a636e}
+.matrix i.pc{border-color:var(--c);background:#8fd3bf33}
+.matrix i.on3{background:var(--c);border-color:var(--c)}
+.matrix.free{display:block}
+.frow{position:relative;margin-bottom:6px}
+.frow:last-child{margin-bottom:0}
+.frow i{position:absolute;top:0;aspect-ratio:auto}
+.seg.sm button{min-height:36px;padding:0 10px;font-size:12px}
+.mute{min-height:36px;border-radius:99px;padding:0 14px 0 34px;position:relative;font-size:12px}
+.mute::before{content:"";position:absolute;left:13px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#3a353d}
+.mute[aria-pressed=true]{background:#1d1b22;color:var(--ink);border-color:var(--c)}
+.mute[aria-pressed=true]::before{background:var(--c);box-shadow:0 0 8px var(--c)}
+.track{height:10px;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:repeating-linear-gradient(90deg,#2a272e 0 1px,transparent 1px 10%)}
+.track b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .08s linear}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.go{min-height:56px;border-radius:99px;padding:0 8px 0 22px;display:flex;align-items:center;gap:14px;background:var(--a);color:#1a0e0c;border-color:var(--a);font-weight:700;font-size:15px;flex:1 1 220px;justify-content:space-between}
+.go:hover{border-color:var(--ink)}
+.go span.k{width:42px;height:42px;border-radius:50%;background:#1a0e0c;color:var(--a);display:grid;place-items:center}
+.snd{margin-left:auto;min-height:36px;border-radius:99px;font-size:12px}
+.snd[aria-pressed=true]{background:#1d1b22;color:var(--ink);border-color:var(--c)}
+.steps{font:400 14px/1.6 "IBM Plex Mono",monospace;color:var(--ink);margin:18px 0 0;padding:12px 16px;border:1px dashed var(--line);border-radius:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:16px 0}
+nav a{font:400 12px/1 "Space Mono",monospace;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:10px 14px}
+nav a:hover,nav a:focus-visible{border-color:var(--a);color:var(--a)}
+.col{max-width:660px;margin:0 auto}
+section.txt{padding:44px 0 10px;max-width:680px;margin:0 auto}
+section.txt .num{font:700 20px/1 "Space Mono",monospace;color:var(--a);padding-top:10px;border-top:1px solid var(--line)}
+h2{font:700 24px/1.15 "Space Mono",monospace;letter-spacing:-.02em;margin:0 0 14px;text-transform:uppercase}
+p{margin:0 0 14px;max-width:62ch}
+em.k{font-style:normal;color:var(--a)}
+.mod{position:relative;margin:44px auto;max-width:1040px;background:linear-gradient(180deg,#19171d,#121115);border:1px solid #2f2b34;border-radius:22px;padding:clamp(16px,2.6vw,28px);box-shadow:0 30px 80px -30px #000,0 0 0 1px #ffffff06 inset}
+.mod-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px dashed var(--line);margin-bottom:18px}
+.mod-h b{font:700 15px "Space Mono",monospace;text-transform:uppercase}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3a353d;margin-right:8px;vertical-align:1px}
+.dot.live{background:var(--c);box-shadow:0 0 10px var(--c)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.scope{position:relative;aspect-ratio:1;max-height:470px;width:100%;border:1px solid var(--line);border-radius:14px;background:#0f0e12}
+.scope svg{position:absolute;inset:0;width:100%;height:100%}
+.read{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#0f0e12}
+.big{font:700 clamp(30px,4.4vw,46px)/1 "Space Mono",monospace;letter-spacing:-.03em}
+.sub{font:400 13px/1.4 "Space Mono",monospace;color:var(--dim);text-transform:uppercase;margin-top:6px}
+.grp{margin-top:16px}
+.grp>.lbl{margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:400 13px/1 "Space Mono",monospace;color:var(--ink);background:#1d1b22;border:1px solid #34303a;border-radius:10px;min-height:42px;padding:0 13px;cursor:pointer}
+button:hover{border-color:#5a5460}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+button sup{font-size:10px;color:var(--a);margin-left:4px}
+button[aria-pressed=true] sup{color:#8a3d32}
+.pill{display:flex;align-items:center;gap:14px;border:1px solid #3a353d;border-radius:99px;padding:6px 6px 6px 18px;min-height:56px;width:100%;justify-content:space-between;background:#121115}
+.pill .knob{width:42px;height:42px;border-radius:50%;background:var(--a);display:grid;place-items:center;color:#1a0e0c;font:700 14px "Space Mono",monospace;flex:none}
+.pill.on .knob{background:var(--c)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:repeating-linear-gradient(90deg,#5a5460 0 2px,transparent 2px 8px)}
+input[type=range]::-moz-range-track{height:2px;background:repeating-linear-gradient(90deg,#5a5460 0 2px,transparent 2px 8px)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-8px;background:var(--ink);border-radius:3px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--ink);border:0;border-radius:3px}
+.scale{position:relative;height:74px;margin:26px 4px 34px}
+.scale .zone{position:absolute;top:22px;height:30px;border-top:1px solid;border-bottom:1px solid;font:400 10px/30px "Space Mono",monospace;text-transform:uppercase;padding-left:6px;overflow:hidden;white-space:nowrap}
+.scale .mk{position:absolute;top:8px;height:58px;width:0;border-left:2px solid;transition:left .08s linear}
+.scale .mk b{position:absolute;top:-16px;left:-5px;font:700 12px "Space Mono",monospace}
+.scale .ax{position:absolute;top:62px;font:400 10px "Space Mono",monospace;color:var(--dim);transform:translateX(-50%);white-space:nowrap}
+.lamps{display:flex;gap:8px}
+.lamps i{width:26px;height:26px;border-radius:4px;opacity:.18}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint{font-size:13px;color:var(--dim);margin:14px 0 0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ctr{color:var(--a)}
+@media(max-width:760px){.hero,.g2{grid-template-columns:minmax(0,1fr)}section.txt{grid-template-columns:minmax(0,1fr);gap:6px}.mod{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.matrix i,.scale .mk{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="hero">
+    <div><h1><span class="br">[</span>It's all about rhythm<span class="br">]</span></h1><p class="tag">Why I love polyrhythms</p><p class="play" style="margin-top:10px">(best with headphones)</p></div>
+    <div><div class="matrix" id="matrix" aria-hidden="true"></div>
+      <div class="row" style="justify-content:space-between;margin-top:10px"><span class="lbl" id="mLbl">Pattern: 3:2</span><span class="lbl" id="mCyc">Cycle: 12 steps</span></div>
+      <div class="row" style="margin-top:12px"><button class="mute" id="mute" aria-pressed="false">Unmute</button><div class="seg sm" id="mPre" role="group" aria-label="Header pattern"></div></div></div>
+  </div>
+</header>
+
+<section class="txt" id="always-there"><div>
+  <h2>Always there</h2>
+  <p>Polyrhythms are everywhere. Nobody invented them; we just brought them to the surface. They have been passed down by oral tradition in West and Central Africa, Bali and India, especially in tribal settings. Western music only touched them lightly in the Baroque and Romantic periods, and I found them in pop, rock, metal and electronic music.</p>
+  <p>Roughly 95% of Western popular music is written in 4/4, four quarter notes per bar. It feels "natural" because it is stable and repetitive, an easy way in, while the remaining 5% lives in odd time signatures. Polyrhythms go further: they keep the meter and stack two or more pulses on top of each other. When one shows up in a song, it throws the body off, a small <em class="k">pull</em> out of a rhythm you had fully internalized.</p>
+</div></section>
+
+<section class="txt" id="feeling-it"><div>
+  <h2>Feeling it</h2>
+  <p>To me, every time I experience a polyrhythm, it creates sensations in my body, although less directly than chords do. We have learned to hear major chords as happy and minor chords as sad. Context and the movement between chords matter too, but a single chord already points somewhere, and chords with sevenths and ninths are deeply expressive. A polyrhythm unsettles me, but on its own it doesn't carry an emotion. Or so I thought.</p>
+</div></section>
+
+<section class="txt" id="all-rhythm"><div>
+  <h2>It all starts with vibrations</h2>
+  <p>Going deeper led me to an idea I find beautiful: <em class="k">everything is rhythm</em>. Speed up a rhythm past the edge of what we perceive as rhythm, a "rhythmable" range, and the hits blur into pitch. In a polyrhythm, each voice becomes a note, and the ratio between the voices becomes the interval between the notes. With three voices, it becomes a chord.</p>
+  <p>Keep accelerating, far beyond what we can hear, and you reach the frequencies of light: an A, raised high enough, turns orange. One ratio can travel as rhythm, sound and color, through <em class="k">touch</em>, <em class="k">hearing</em> and <em class="k">sight</em>.</p>
+</div></section>
+
+
+<div class="mod" id="module-2">
+  <div class="mod-h"><b><span class="dot" id="aDot"></span>Module 02</b><span class="lbl">From rhythm to chord</span></div>
+  <div class="g2">
+    <div class="read"><div class="lbl" id="aZone">Rhythm zone</div><div class="big" id="aBig">6:5:4</div></div>
+    <div>
+      <div class="lbl" style="margin-bottom:8px">Polyrhythm</div>
+      <div class="seg" id="aPre" role="group" aria-label="Polyrhythm to accelerate"></div>
+      <div class="row" style="margin-top:14px;gap:12px"><div class="lamps" id="lamps"></div></div>
+    </div>
+  </div>
+  <div class="scale" id="scale"></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="lbl">Speed</span><span class="lbl" id="spdOut">1 hit/s</span></div>
+  <div class="track" aria-hidden="true"><b id="spdBar"></b></div>
+  <p class="steps">Lower your volume first, then click <b>Accelerate</b> and experience how rhythm becomes a chord.</p>
+  <div class="ctl">
+    <button class="go" id="aAuto"><span>Accelerate</span><span class="k">⏩</span></button>
+    <button id="aReset">Back to slow</button>
+    <button class="snd mute" id="aPlay" aria-pressed="false">Sound off</button>
+  </div>
+</div>
+
+<section class="txt" id="happy"><div>
+  <h2>A happy polyrhythm</h2>
+  <p>Speed up 6:5:4 and you get a major chord: each number becomes one of its notes. The math behind this has been known for a long time, and it answers my question: polyrhythms can carry emotion. I'd call 6:5:4 a happy polyrhythm, and it is pleasant even when slow. 15:8, a major seventh, is the opposite: it doesn't sound good fast and doesn't feel good slow. <em class="k">Feel</em> is the key word.</p>
+</div></section>
+
+<section class="txt" id="rabbit-hole"><div>
+  <h2>Down the rabbit hole</h2>
+  <p>I believe the future of polyrhythms goes beyond rhythmic composition. Many sound artists will likely use these mathematical ratios to strengthen the creative connections between rhythm, sound and light. I certainly will, as part of my own practice. I guess that's why they're called rabbit holes: there is always more to find.</p>
+</div></section>
+
+<footer><span class="lbl">Barcelona · 2026</span></footer>
+</div>
+
+<script>
+{
+/* ---------- audio ---------- */
+let ctx=null,noise=null,master=null,hits=0;
+const ac=()=>{
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.8;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;master.connect(lp).connect(ctx.destination);
+    noise=ctx.createBuffer(1,ctx.sampleRate*1.5,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  if(ctx.state==='suspended')ctx.resume();return ctx;};
+const env=(t,g,a,d)=>{const e=ctx.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+a);e.gain.exponentialRampToValueAtTime(.0001,t+a+d);e.connect(master);return e;};
+const osc=(type,f,t,dur,out)=>{const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.connect(out);o.start(t);o.stop(t+dur+.05);return o;};
+const SND={
+  metro:(t,m,g)=>{osc('square',1500*m,t,.03,env(t,g*.5,.001,.025));},
+  drops:(t,m,g)=>{const o=osc('sine',450*m,t,.15,env(t,g,.002,.12));o.frequency.exponentialRampToValueAtTime(1500*m,t+.04);},
+  thunder:(t,m,g)=>{const s=ctx.createBufferSource();s.buffer=noise;s.playbackRate.value=.6+Math.random()*.3;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=160*m;f.Q.value=1.5;s.connect(f).connect(env(t,g*2.2,.015,.7));s.start(t);s.stop(t+.8);},
+  crickets:(t,m,g)=>{for(let k=0;k<3;k++)osc('sine',4200*m,t+k*.022,.014,env(t+k*.022,g*.45,.002,.012));},
+  frogs:(t,m,g)=>{for(let k=0;k<2;k++){const tt=t+k*.07,f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=700*m;f.Q.value=4;f.connect(env(tt,g*1.4,.005,.05));const o=osc('sawtooth',150*m,tt,.06,f);o.frequency.exponentialRampToValueAtTime(110*m,tt+.06);}},
+  birds:(t,m,g)=>{const o=osc('sine',3300*m,t,.1,env(t,g*.6,.004,.09));o.frequency.exponentialRampToValueAtTime(1900*m,t+.09);}
+};
+const SOUNDS=[['metro','Metronome'],['drops','Drops'],['thunder','Thunder'],['crickets','Crickets'],['frogs','Frogs'],['birds','Birds']];
+const COL=['#d39b90','#a99be0','#8fd3bf'];
+const seg=(el,items,sel,fn)=>{el.innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${x}</button>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));fn(+b.dataset.i);});};
+
+
+/* ---------- header matrix: polyrhythm over a 3 s cycle ---------- */
+const MP=[{l:'3:2',h:[3,2]},{l:'4:3',h:[4,3]},{l:'4:3:2',h:[4,3,2]},{l:'6:4:3',h:[6,4,3]},{l:'6:5:4',h:[6,5,4],t:'happy'},{l:'15:8',h:[15,8],t:'tense'}];
+const mx=document.getElementById('matrix'),MR=6,MC=12,CYC=3,GAP=6,PC=['pa','pb','pc'],ON=['on','on2','on3'];
+let mp=MP[0],mOn=false,mT=null,mT0=0,mNext=[],mCnt=[],cells=[];
+const grid=()=>mp.h.every(n=>MC%n===0);
+const voiceOf=r=>Math.min(mp.h.length-1,Math.floor(r/(MR/mp.h.length)));
+function buildMatrix(){
+  if(grid()){mx.className='matrix';mx.innerHTML='<i></i>'.repeat(MR*MC);cells=[...mx.children];document.getElementById('mCyc').textContent='Cycle: 12 steps';}
+  else{mx.className='matrix free';const W=mx.clientWidth||300,cs=(W-GAP*(MC-1))/MC;let h='';
+    for(let r=0;r<MR;r++){const v=voiceOf(r),n=mp.h[v],w=Math.min(cs,W/n-3);h+=`<div class="frow" style="height:${cs}px">`;
+      for(let k=0;k<n;k++)h+=`<i data-v="${v}" data-k="${k}" style="left:${k/n*100}%;width:${w}px;height:${cs}px"></i>`;h+='</div>';}
+    mx.innerHTML=h;cells=[...mx.querySelectorAll('i')];document.getElementById('mCyc').textContent='Cycle: '+CYC+' s';}
+}
+function paint(ph){
+  if(grid()){const st=Math.floor(ph*MC)%MC;cells.forEach((c,i)=>{const r=Math.floor(i/MC),col=i%MC,v=voiceOf(r),hit=col%(MC/mp.h[v])===0;
+    c.className=col===st?(col===0?'both':hit?ON[v]:'head'):(hit?PC[v]:'');});}
+  else cells.forEach(c=>{const v=+c.dataset.v,k=+c.dataset.k,n=mp.h[v],d=ph-k/n;c.className=(d>=0&&d<.07)?(k===0?'both':ON[v]):PC[v];});
+}
+function mClock(){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(mOn){const t=ctx.currentTime-mT0;if(t>=0)paint((t/CYC)%1);}
+  else if(!reduce)paint((performance.now()/1000/CYC)%1);
+  requestAnimationFrame(mClock);}
+function mSched(){const now=ctx.currentTime;mp.h.forEach((n,v)=>{while(mNext[v]<now+.12){const t=mNext[v],down=mCnt[v]%n===0;
+  SND.metro(t,.75+.3*v,(down?.32:.2)/Math.sqrt(mp.h.length));hits++;mCnt[v]++;mNext[v]=t+CYC/n;}});}
+function mStart(){ac();aStop();mOn=true;mT0=ctx.currentTime+.05;mNext=mp.h.map(()=>mT0);mCnt=mp.h.map(()=>0);clearInterval(mT);mT=setInterval(mSched,25);mSched();muteBtn.setAttribute('aria-pressed','true');muteBtn.textContent='Mute';}
+function mStop(){clearInterval(mT);mOn=false;muteBtn.setAttribute('aria-pressed','false');muteBtn.textContent='Unmute';}
+const muteBtn=document.getElementById('mute');
+muteBtn.addEventListener('click',()=>mOn?mStop():mStart());
+const mPre=document.getElementById('mPre');
+mPre.innerHTML=MP.map((p,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${p.l}${p.t?`<sup>${p.t}</sup>`:''}</button>`).join('');
+mPre.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...mPre.children].forEach(c=>c.setAttribute('aria-pressed',c===b));mp=MP[+b.dataset.i];
+  document.getElementById('mLbl').textContent='Pattern: '+mp.l+(mp.t?' · '+mp.t:'');buildMatrix();paint(0);if(mOn)mStart();});
+const roM=new ResizeObserver(()=>{if(!grid()){buildMatrix();paint(0);}});roM.observe(mx);
+buildMatrix();paint(0);requestAnimationFrame(mClock);
+
+/* ---------- Module 02: accelerator ---------- */
+const AP=[{v:[4,5,6],l:'6:5:4',n:'major chord',t:'happy'},{v:[8,15],l:'15:8',n:'major seventh',t:'tense'},{v:[2,3],l:'3:2',n:'perfect fifth'},{v:[1,2],l:'2:1',n:'octave'},{v:[10,12,15],l:'15:12:10',n:'minor chord'}];
+const NM=['A','A#','B','C','C#','D','D#','E','F','F#','G','G#'];
+const note=f=>{const n=Math.round(12*Math.log2(f/440)),midi=69+n;return NM[((n%12)+12)%12]+(Math.floor(midi/12)-1);};
+const LO=.5,HI=20000,lx=f=>Math.max(0,Math.min(100,Math.log(f/LO)/Math.log(HI/LO)*100));
+let sv=0;const spdBar=document.getElementById('spdBar'),spdOut=document.getElementById('spdOut');
+const spd={get value(){return sv},set value(x){sv=+x;spdBar.style.width=sv/10+'%';}};
+const scale=document.getElementById('scale'),lamps=document.getElementById('lamps');
+let ap=AP[0],aOn=false,aT=null,aNext=[],aLit=[],auto=null,tones=[],wave=null;
+const baseRate=()=>Math.exp((+spd.value/1000)*Math.log(220));
+const rates=()=>{const b=baseRate(),lo=Math.min(...ap.v);return ap.v.map(k=>b*k/lo);};
+const T1=16,T2=30,mixAt=r=>Math.max(0,Math.min(1,(r-T1)/(T2-T1)));
+/* above the threshold each voice becomes a band-limited pulse train at the same rate: the click train, heard as a tone */
+function pulseWave(){if(wave)return wave;const N=32,re=new Float32Array(N),im=new Float32Array(N);for(let h=1;h<N;h++)re[h]=1/Math.sqrt(h);wave=ctx.createPeriodicWave(re,im);return wave;}
+function tonesOn(){tones.forEach(t=>{try{t.o.stop();}catch(e){}});tones=rates().map(r=>{const o=ctx.createOscillator(),g=ctx.createGain();o.setPeriodicWave(pulseWave());o.frequency.value=r;g.gain.value=0;o.connect(g).connect(master);o.start();return {o,g};});}
+function tonesUpd(){const now=ctx.currentTime,rs=rates(),n=ap.v.length;tones.forEach((t,i)=>{t.o.frequency.setTargetAtTime(rs[i],now,.03);t.g.gain.setTargetAtTime(mixAt(rs[i])*.22/n,now,.04);});}
+function aSched(){
+  const now=ctx.currentTime,rs=rates();tonesUpd();
+  rs.forEach((r,i)=>{if(r>=T2){hits+=Math.round(r*.02);aNext[i]=now;return;}if(aNext[i]<now-.05)aNext[i]=now;while(aNext[i]<now+.08){const t=aNext[i],k=1-mixAt(r);
+    if(k>0)SND.metro(t,.8+.25*i,k*.3/ap.v.length);
+    aLit.push({i,t});hits++;aNext[i]=t+1/r;}});
+}
+function ui(){
+  const rs=rates(),lo=rs[0];spdOut.textContent=(lo<10?lo.toFixed(1):lo.toFixed(0))+' hits/s';const z=document.getElementById('aZone'),big=document.getElementById('aBig'),info={};
+  if(lo<12){z.textContent='Rhythm zone';big.textContent=ap.l;info.textContent='Hits per second: '+rs.map(r=>r.toFixed(1)).join(' · ');}
+  else if(lo<30){z.textContent='Threshold';big.textContent=ap.l;info.textContent='Hits blur together: '+rs.map(r=>r.toFixed(0)).join(' · ')+' per second';}
+  else{z.textContent='Pitch zone · '+ap.n+(ap.t?' · '+ap.t:'');big.textContent=rs.map(note).join(' ');info.textContent=rs.map(r=>r.toFixed(0)+' Hz').join(' · ');}
+  scale.querySelectorAll('.mk').forEach(e=>e.remove());
+  rs.forEach((r,i)=>{const d=document.createElement('div');d.className='mk';d.style.left=lx(r)+'%';d.style.borderColor=COL[i];const b=document.createElement('b');b.style.color=COL[i];b.textContent=ap.v[i];d.appendChild(b);scale.appendChild(d);});
+}
+function build(){
+  const Z=[[LO,12,'Rhythm','#d39b90'],[12,30,'Threshold','#e9e3e6'],[30,HI,'Pitch','#a99be0']];
+  scale.innerHTML=Z.map(z=>`<div class="zone" style="left:${lx(z[0])}%;width:calc(${lx(z[1])-lx(z[0])}% - 3px);border-color:${z[3]};color:${z[3]}">${z[2]}</div>`).join('')+
+    [1,10,100,1000].map(f=>`<span class="ax" style="left:${lx(f)}%">${f>=1000?'1k':f} Hz</span>`).join('')+`<span class="ax" style="left:96%">→ light</span>`;
+  lamps.innerHTML=ap.v.map((k,i)=>`<i id="l${i}" style="background:${COL[i]}"></i>`).join('');ui();
+}
+function aFrame(){
+  if(!aOn)return;const now=ctx.currentTime,rs=rates();aLit=aLit.filter(l=>now-l.t<.09);
+  rs.forEach((r,i)=>{const L=document.getElementById('l'+i);if(!L)return;L.style.opacity=r>=8?.85:(aLit.some(l=>l.i===i&&now>=l.t)?1:.18);});
+  requestAnimationFrame(aFrame);
+}
+function aStart(){ac();if(mOn)mStop();aOn=true;tonesOn();aNext=ap.v.map(()=>ctx.currentTime+.05);aLit=[];clearInterval(aT);aT=setInterval(aSched,20);aSched();aFrame();sndBtn(true);}
+function aStop(){clearInterval(aT);clearInterval(auto);aOn=false;if(ctx)tones.forEach(t=>{t.g.gain.setTargetAtTime(0,ctx.currentTime,.02);try{t.o.stop(ctx.currentTime+.2);}catch(e){}});tones=[];sndBtn(false);lamps.querySelectorAll('i').forEach(l=>l.style.opacity=.18);}
+function sndBtn(on){const b=document.getElementById('aPlay');b.setAttribute('aria-pressed',on);b.textContent=on?'Sound on':'Sound off';document.getElementById('aDot').classList.toggle('live',on);}
+document.getElementById('aPlay').addEventListener('click',()=>aOn?aStop():aStart());
+document.getElementById('aAuto').addEventListener('click',()=>{if(!aOn)aStart();clearInterval(auto);spd.value=0;ui();auto=setInterval(()=>{spd.value=Math.min(1000,+spd.value+6);ui();if(+spd.value>=1000)clearInterval(auto);},80);});
+document.getElementById('aReset').addEventListener('click',()=>{clearInterval(auto);spd.value=0;ui();});
+
+seg(document.getElementById('aPre'),AP.map(p=>p.l+(p.t?`<sup>${p.t}</sup>`:'')),0,i=>{ap=AP[i];build();if(aOn)aStart();});
+build();
+
+
+}
+</script>
+</body>
+</html>
